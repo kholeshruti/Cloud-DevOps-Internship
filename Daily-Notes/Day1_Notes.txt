@@ -1,0 +1,231 @@
+DAY 1 – JAVA, PYTHON, GIT AND MY FIRST CI PIPELINE Cloud & DevOps
+Internship Training Journal
+
+1.  WHAT I LEARNED TODAY
+
+Today I started my practical Cloud and DevOps training. I practised
+basic Java and Python, created a GitHub repository, used Git commands,
+and built my first GitHub Actions workflow.
+
+The main thing I learned is that these tools work together: - Java and
+Python are programming languages. - Git tracks changes in my code. -
+GitHub stores my repository online and lets people collaborate. - GitHub
+Actions automates tasks such as running my program or checking code. -
+Docker will help me package applications so they can run in a consistent
+environment.
+
+2.  JAVA PRACTICE
+
+I created a Java file called Day1.java.
+
+I practised these data types:
+
+-   int: stores whole numbers, such as 22.
+-   double: stores decimal numbers, such as 59.33.
+-   String: stores text inside double quotation marks, such as “Shruti
+    Khole”.
+-   boolean: stores either true or false.
+
+I also created a variable called studyHours and printed its value.
+
+To compile and run my Java program, I used:
+
+javac Day1.java java Day1
+
+What I understood: A variable is a named place to store a value. Java
+requires me to specify the variable’s data type when I declare it.
+
+The main() method is the starting point of a Java application. I will
+learn the meaning of public, static, void and String[] args in more
+detail as I continue practising.
+
+3.  PYTHON PRACTICE
+
+I created a Python file called day1.py.
+
+I practised storing and printing: - A name using a string. - An age
+using an integer. - A percentage using a decimal number. - A learning
+status using a Boolean. - Study hours using an integer.
+
+I also added a language variable and a daily goal variable.
+
+To run my Python program, I used:
+
+python day1.py
+
+What I understood: Python can identify a variable’s data type from the
+value I assign. I do not usually need to write the data type before the
+variable name.
+
+For example: age = 22
+
+This is different from Java, where I write: int age = 22;
+
+Both Java and Python can print output, but their syntax is different: -
+Java: System.out.println() - Python: print()
+
+Python uses True and False with capital first letters. Java uses true
+and false in lowercase. Both languages are case-sensitive.
+
+4.  GIT AND GITHUB
+
+Git: Git is a version control system. I use it on my computer to track
+changes in my project, save versions, and manage my code using commands.
+
+GitHub: GitHub is an online platform where I can host Git repositories,
+share projects, collaborate with other developers and review code.
+
+Simple difference: Git tracks and manages code changes. GitHub hosts Git
+repositories online and supports collaboration.
+
+Git commands I used:
+
+git init Initialises Git in my project folder.
+
+git add . Stages changes so they can be included in the next commit.
+
+git commit -m “message” Saves a snapshot of the staged changes with a
+message.
+
+git remote add origin REPOSITORY_URL Connects my local repository to the
+remote GitHub repository.
+
+git pull origin main –allow-unrelated-histories Combines changes from
+the remote main branch with my local repository when the two
+repositories have separate starting histories.
+
+git push -u origin main Uploads my local main branch to GitHub and sets
+the upstream connection.
+
+git status Shows the current state of my working folder and staged
+changes.
+
+git ls-files Shows files currently tracked by Git.
+
+Important practical lesson: Git does not track empty folders. I added a
+.gitkeep placeholder file inside DevOps-Practice, Projects and
+Daily-Notes so Git could include those folders in the repository.
+
+5.  MY FIRST GITHUB ACTIONS CI PIPELINE
+
+What is GitHub Actions? GitHub Actions is a GitHub service that lets me
+automate tasks using workflow files. A workflow can run when an event
+happens, such as pushing code or opening a pull request.
+
+I created this file in my repository:
+
+.github/workflows/python-ci.yml
+
+My workflow was designed to: 1. Start when code is pushed to the main
+branch or when a pull request targets main. 2. Run a job on a temporary
+Ubuntu environment provided by GitHub. 3. Check out my repository so the
+runner can access my files. 4. Set up Python 3.12. 5. Run my Python
+program at Python-Practice/day1.py.
+
+Important words: - Workflow: the complete automation process described
+in a YAML file. - Trigger: the event that starts the workflow, such as
+push or pull_request. - Job: a group of steps that run on a runner. -
+Runner: the machine or environment that executes the job. - Step: one
+instruction in a job. - Action: a reusable unit of automation, such as
+checking out the repository or setting up Python. - run: a command that
+the runner executes.
+
+What happened in my practical: My workflow eventually ran successfully
+and showed a green check mark. The Python program also ran and displayed
+the output I expected.
+
+6.  CI AND CD
+
+CI means Continuous Integration. Developers regularly integrate code
+changes into a shared repository. Automated checks, such as building the
+application or running tests, help find problems early.
+
+CD can mean Continuous Delivery or Continuous Deployment:
+
+-   Continuous Delivery: code is automatically built, tested and
+    prepared for release. A person may still approve the production
+    release.
+-   Continuous Deployment: every change that passes the required checks
+    is automatically released to production.
+
+My first workflow is a basic CI workflow. It runs my Python program
+automatically. It does not deploy the program, so it is not yet a
+deployment pipeline.
+
+7.  ERRORS I FACED AND HOW I LEARNED FROM THEM
+
+Error 1: I wrote “-main” instead of “- main” in the YAML file. Lesson:
+YAML formatting and indentation matter. A small spacing mistake can
+cause a syntax problem.
+
+Error 2: I wrote “runs on” instead of “runs-on”. Lesson: GitHub Actions
+expects the exact keyword “runs-on”. The runner setting tells GitHub
+which environment should execute the job.
+
+Error 3: My workflow did not appear in the Actions tab even after I
+pushed the YAML file. What I did: I checked the workflow location, file
+extension, main branch, YAML syntax and trigger. I eventually added the
+workflow through GitHub’s website and then pulled the change into VS
+Code. Lesson: When a workflow does not appear, I should check that the
+workflow file exists in the repository’s main branch under
+.github/workflows/, confirm its syntax and trigger, and check the
+repository’s Actions settings. I should also inspect the GitHub Actions
+page and repository history rather than repeatedly copying the same file
+without identifying the cause.
+
+8.  DOCKER PRACTICE
+
+Docker was already installed on my computer. Initially, the docker info
+command did not work because Docker Desktop was not running.
+
+I started Docker Desktop and ran docker info again. It worked.
+
+What I understood: Installing Docker is not the same as starting its
+engine. Docker Desktop needs to be running before Docker commands that
+communicate with the engine can work.
+
+I have not yet built a Docker image or run my own container. That is
+part of my upcoming practical training.
+
+9.  INTERVIEW ANSWERS IN SIMPLE WORDS
+
+Q: What is GitHub Actions? A: GitHub Actions is a GitHub automation
+service. I can create workflow files that tell GitHub what to do when an
+event happens, such as a code push. In my first practical workflow,
+GitHub started an Ubuntu runner, set up Python and ran my Python program
+automatically.
+
+Q: What is the difference between Git and GitHub? A: Git is a version
+control system that tracks changes to my code on my computer. GitHub is
+an online platform where I can host my Git repository and collaborate
+with other developers.
+
+Q: What is the difference between CI and CD? A: Continuous Integration
+automatically checks code changes, often by building the program and
+running tests. Continuous Delivery prepares tested code for release,
+usually with a manual approval before production. Continuous Deployment
+automatically releases changes that pass the required checks.
+
+10. DAY 1 TAKEAWAYS
+
+Today I learned that: - Java and Python use different syntax, even for
+simple tasks. - Git helps me track and save code changes. - GitHub lets
+me store and share my projects online. - GitHub Actions can run my
+program automatically after a push. - YAML indentation and exact
+keywords matter in workflow files. - Errors are part of practical
+learning. I need to read the error, investigate the cause and fix it. -
+Docker Desktop must be running for Docker engine commands such as docker
+info.
+
+NEXT TRAINING GOALS
+
+-   Continue Java practice with operators, conditions and loops.
+-   Continue Python practice with conditions, loops and functions.
+-   Learn Git branches and merging.
+-   Add Java compilation checks to my GitHub Actions workflow.
+-   Learn Docker images, containers and Dockerfiles.
+-   Continue with Linux and AWS fundamentals.
+
+My Day 1 goal was not just to make everything work. It was to understand
+what each tool does and how the tools begin to work together in a Cloud
+and DevOps workflow.
