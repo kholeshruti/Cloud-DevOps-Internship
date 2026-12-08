@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
+  
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -23,3 +23,20 @@ jobs:
 
       - name: Run Python program
         run: python Python-Practice/day1.py
+      
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      
+      - name: Check Java version
+        run: java -version
+
+      - name: Compile Java program
+        run: javac Java-Practice/Day2.java
+
+      - name: Run Java program
+        run: java -cp Java-Practice Day2
+      
+      
