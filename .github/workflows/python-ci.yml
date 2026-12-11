@@ -34,9 +34,8 @@ jobs:
         run: java -version
 
       - name: Compile Java program
-        run: javac Java-Practice/Day2.java
-
+        run: javac Java-Practice/Day1.java
+  
       - name: Run Java program
-        run: java -cp Java-Practice Day2
-      
+        run: java -cp Java-Practice Day1
       
