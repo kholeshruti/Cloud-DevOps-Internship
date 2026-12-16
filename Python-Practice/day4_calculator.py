@@ -20,6 +20,7 @@ def divide(a, b):
     """Return the quotient of two numbers."""
     if b == 0:
         print("Cannot divide by zero!")
+        return None
 
     return (a / b)
 
